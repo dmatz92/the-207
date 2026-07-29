@@ -1000,14 +1000,6 @@ async function finishGame(){
   showFinal(total, scores, false);
 }
 
-function scoreLetter(total){
-  if(total>=360) return 'A';
-  if(total>=300) return 'B';
-  if(total>=220) return 'C';
-  if(total>=140) return 'D';
-  return 'F';
-}
-
 function showFinal(total, breakdown, alreadyPlayed){
   renderSoundings();
   Array.from(soundingsEl.children).forEach(c=>c.className='sounding done');
@@ -1020,13 +1012,13 @@ function showFinal(total, breakdown, alreadyPlayed){
     return label+String(s).padStart(3,' ');
   }).join('\n');
   const dateLabel=fmtDateHeader(seedDate);
-  const shareText = `The 207 — ${dateLabel}\n${shareLines}\n${'─'.repeat(16)}\n${total}/400 · Grade ${scoreLetter(total)}`;
+  const shareText = `The 207 — ${dateLabel}\n${shareLines}\n${'─'.repeat(16)}\n${total}/400`;
 
   cardEl.innerHTML=`
     <div class="round-eyebrow">${alreadyPlayed? 'Already Played · ':''}Results</div>
     <div class="round-title">${dateLabel}</div>
     <div class="total">${total}<span style="font-size:20px;color:#8a8262;">/400</span></div>
-    <div class="totallabel">Grade ${scoreLetter(total)}</div>
+    <div class="totallabel">Total Score</div>
     <div class="resultgrid">${rows}</div>
     <div class="sharebox" id="shareText">${shareText}</div>
     <button class="btn gold" id="copyBtn">Copy score</button>
