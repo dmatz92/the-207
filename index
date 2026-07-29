@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>The 207 — Maine, town by town</title>
+<meta name="description" content="A daily 4-round quiz for the Pine Tree State. New rounds every midnight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --spruce-950:#0f1d16;
+    --spruce-900:#152a1f;
+    --spruce-800:#1c3527;
+    --spruce-700:#264630;
+    --parchment:#f2ecd8;
+    --parchment-dim:#e4dcc2;
+    --gold:#c9a13a;
+    --gold-bright:#e0bb52;
+    --buoy:#b5432e;
+    --buoy-bright:#d15a3f;
+    --sage:#7fae86;
+    --ink:#14251b;
+    --line: rgba(242,236,216,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(224,187,82,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(127,174,134,0.08), transparent 55%),
+      var(--spruce-950);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:22px 18px 0;}
+  header.top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand svg{flex-shrink:0;}
+  .brand h1{
+    font-family:'Fraunces',serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:28px;
+    letter-spacing:0.01em;
+    margin:0;
+    color:var(--parchment);
+  }
+  .brand h1 em{
+    font-style:normal;
+    color:var(--gold-bright);
+  }
+  .datebox{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--parchment-dim);
+    text-align:right;
+    line-height:1.5;
+    opacity:0.85;
+  }
+  .tagline{
+    font-size:13px;
+    color:var(--parchment-dim);
+    margin:2px 0 20px;
+    opacity:0.8;
+  }
+  .navrow{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+  .pill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding:6px 12px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:rgba(242,236,216,0.04);
+    color:var(--parchment-dim);
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .pill:hover{border-color:var(--gold);color:var(--gold-bright);}
+  .pill.active{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600;}
+
+  /* progress soundings */
+  .soundings{display:flex;gap:6px;margin-bottom:20px;}
+  .sounding{
+    flex:1;height:5px;border-radius:3px;
+    background:rgba(242,236,216,0.10);
+    position:relative;overflow:hidden;
+  }
+  .sounding.done{background:var(--sage);}
+  .sounding.current{background:rgba(224,187,82,0.35);}
+  .sounding.current::after{
+    content:'';position:absolute;inset:0;
+    background:var(--gold-bright);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+  .card{
+    background:var(--parchment);
+    color:var(--ink);
+    border-radius:16px;
+    padding:24px 22px;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.04);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--gold),var(--buoy),var(--sage));
+  }
+  .round-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--buoy);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .round-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:23px;
+    margin:0 0 4px;
+    line-height:1.2;
+  }
+  .round-sub{font-size:14px;color:#4a5a4d;margin-bottom:18px;}
+
+  .timer{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:32px;
+    font-weight:600;
+    color:var(--buoy);
+    text-align:center;
+    margin:6px 0 16px;
+    letter-spacing:0.02em;
+  }
+  .timer.low{animation:tick .5s infinite;}
+  @keyframes tick{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+  input[type=text],input[type=number]{
+    width:100%;
+    font-family:'Inter',sans-serif;
+    font-size:17px;
+    padding:13px 14px;
+    border-radius:10px;
+    border:1.5px solid #cfc6a4;
+    background:#fbf8ef;
+    color:var(--ink);
+    outline:none;
+  }
+  input[type=text]:focus,input[type=number]:focus{border-color:var(--gold);}
+
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:15px;
+    padding:13px 18px;
+    border-radius:10px;
+    border:none;
+    background:var(--ink);
+    color:var(--parchment);
+    cursor:pointer;
+    width:100%;
+    margin-top:10px;
+    transition:transform .1s, opacity .15s;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn:disabled{opacity:0.4;cursor:default;}
+  .btn.secondary{background:transparent;border:1.5px solid var(--ink);color:var(--ink);}
+  .btn.gold{background:var(--gold);color:var(--ink);}
+
+  .guesslist{
+    display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;
+    max-height:120px;overflow-y:auto;
+  }
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    background:#e4dcc2;
+    padding:5px 10px;
+    border-radius:20px;
+    color:var(--ink);
+  }
+  .chip.bad{background:#f2d4cc;color:var(--buoy);text-decoration:line-through;}
+
+  .mcgrid{display:flex;flex-direction:column;gap:9px;margin-top:6px;}
+  .mcopt{
+    text-align:left;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    padding:13px 15px;
+    border-radius:10px;
+    border:1.5px solid #cfc6a4;
+    background:#fbf8ef;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .mcopt:hover{border-color:var(--gold);}
+  .mcopt.correct{background:var(--sage);border-color:var(--sage);color:#0f2013;}
+  .mcopt.wrong{background:#f2d4cc;border-color:var(--buoy);color:#5c1f14;}
+  .mcopt:disabled{cursor:default;}
+
+  svg.mapsvg{width:100%;height:auto;display:block;margin:4px auto 12px;}
+  .coast{fill:#dfe9df;stroke:#8ba38f;stroke-width:1.2;}
+  .countylines{fill:none;stroke:#b7c9b9;stroke-width:0.6;}
+  .pindot{fill:var(--buoy);stroke:#fff;stroke-width:2;}
+  .pinring{fill:none;stroke:var(--buoy);stroke-width:1.5;opacity:0.5;animation:ring 1.8s ease-out infinite;}
+  @keyframes ring{from{r:6;opacity:0.6}to{r:20;opacity:0}}
+
+  .scorebadge{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    font-weight:600;
+    color:var(--sage);
+    margin-top:14px;
+  }
+  .feedback{font-size:14px;line-height:1.5;margin-top:10px;color:#3d4a3f;}
+  .feedback b{color:var(--ink);}
+
+  .compass{width:34px;height:34px;flex-shrink:0;}
+
+  footer.foot{
+    max-width:520px;margin:26px auto 0;padding:0 18px;
+    font-size:12px;color:var(--parchment-dim);opacity:0.6;text-align:center;
+  }
+
+  .resultgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0;}
+  .resultcell{
+    background:#e4dcc2;border-radius:10px;padding:10px 6px;text-align:center;
+  }
+  .resultcell .k{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;color:#6a6248;letter-spacing:.05em;}
+  .resultcell .v{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--ink);margin-top:2px;}
+
+  .total{
+    font-family:'Fraunces',serif;
+    font-size:44px;
+    font-weight:700;
+    text-align:center;
+    margin:8px 0 2px;
+  }
+  .totallabel{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6a6248;}
+
+  .sharebox{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    background:var(--spruce-800);
+    color:var(--parchment);
+    border-radius:10px;
+    padding:14px;
+    white-space:pre-wrap;
+    line-height:1.6;
+    margin-top:14px;
+  }
+
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(15,29,22,0.7);
+    display:flex;align-items:flex-end;justify-content:center;z-index:50;
+  }
+  .modal{
+    background:var(--parchment);color:var(--ink);width:100%;max-width:520px;
+    border-radius:18px 18px 0 0;padding:22px 20px 28px;max-height:80vh;overflow-y:auto;
+  }
+  .modal h3{font-family:'Fraunces',serif;margin:0 0 4px;font-size:19px;}
+  .datepick{
+    display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px;
+  }
+  .daycell{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;text-align:center;
+    padding:8px 0;border-radius:8px;background:#e4dcc2;cursor:pointer;color:var(--ink);
+  }
+  .daycell.played{background:var(--sage);color:#0f2013;font-weight:700;}
+  .daycell.today{outline:2px solid var(--gold);}
+  .daycell:hover{background:var(--gold);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg class="compass" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" stroke="#c9a13a" stroke-width="1.4"/>
+        <path d="M20 6 L23 20 L20 34 L17 20 Z" fill="#c9a13a"/>
+        <path d="M6 20 L20 17 L34 20 L20 23 Z" fill="#e0bb52" opacity="0.55"/>
+        <circle cx="20" cy="20" r="2.4" fill="#f2ecd8"/>
+      </svg>
+      <h1>The <em>207</em></h1>
+    </div>
+    <div class="datebox" id="dateBox">—</div>
+  </header>
+  <div class="tagline">Maine, town by town. New rounds every midnight.</div>
+
+  <div class="navrow">
+    <button class="pill active" id="playBtn">Today's rounds</button>
+    <button class="pill" id="timeMachineBtn">Time Machine</button>
+    <button class="pill" id="statsBtn">Stats</button>
+    <button class="pill" id="scoringBtn">Scoring</button>
+  </div>
+
+  <div class="soundings" id="soundings"></div>
+
+  <div class="card" id="card"><!-- round content injected --></div>
+
+  <footer class="foot">Data compiled from public town records. Not affiliated with any state agency — just a fan of the 207.</footer>
+</div>
+
+<script>
+/* ============================= DATA ============================= */
+const TOWNS = [
+{name:"Portland",county:"Cumberland",type:"City",lat:43.661,lon:-70.257,pop:68408,area:21.6,inc:1786},
+{name:"Lewiston",county:"Androscoggin",type:"City",lat:44.100,lon:-70.215,pop:37121,area:34.2,inc:1795},
+{name:"Bangor",county:"Penobscot",type:"City",lat:44.801,lon:-68.778,pop:31753,area:34.3,inc:1834},
+{name:"South Portland",county:"Cumberland",type:"City",lat:43.642,lon:-70.241,pop:26498,area:12.1,inc:1895},
+{name:"Auburn",county:"Androscoggin",type:"City",lat:44.097,lon:-70.231,pop:24061,area:59.3,inc:1842},
+{name:"Biddeford",county:"York",type:"City",lat:43.492,lon:-70.453,pop:22552,area:30.1,inc:1855},
+{name:"Sanford",county:"York",type:"City",lat:43.439,lon:-70.774,pop:21982,area:47.8,inc:1913},
+{name:"Brunswick",county:"Cumberland",type:"Town",lat:43.914,lon:-69.965,pop:21756,area:46.7,inc:1739},
+{name:"Scarborough",county:"Cumberland",type:"Town",lat:43.578,lon:-70.328,pop:21732,area:47.6,inc:1658},
+{name:"Saco",county:"York",type:"City",lat:43.501,lon:-70.442,pop:20381,area:38.6,inc:1762},
+{name:"Westbrook",county:"Cumberland",type:"City",lat:43.677,lon:-70.371,pop:20400,area:17.2,inc:1814},
+{name:"Augusta",county:"Kennebec",type:"City",lat:44.311,lon:-69.779,pop:18899,area:55.2,inc:1797},
+{name:"Windham",county:"Cumberland",type:"Town",lat:43.799,lon:-70.431,pop:18434,area:47.0,inc:1762},
+{name:"Gorham",county:"Cumberland",type:"Town",lat:43.679,lon:-70.446,pop:18542,area:52.6,inc:1764},
+{name:"Waterville",county:"Kennebec",type:"City",lat:44.552,lon:-69.632,pop:15828,area:13.8,inc:1802},
+{name:"Falmouth",county:"Cumberland",type:"Town",lat:43.740,lon:-70.238,pop:12419,area:31.4,inc:1718},
+{name:"Kennebunk",county:"York",type:"Town",lat:43.395,lon:-70.545,pop:11536,area:35.9,inc:1820},
+{name:"Cape Elizabeth",county:"Cumberland",type:"Town",lat:43.568,lon:-70.207,pop:9535,area:15.4,inc:1765},
+{name:"Yarmouth",county:"Cumberland",type:"Town",lat:43.799,lon:-70.187,pop:8639,area:13.1,inc:1849},
+{name:"Bath",county:"Sagadahoc",type:"City",lat:43.911,lon:-69.821,pop:8766,area:9.5,inc:1781},
+{name:"Ellsworth",county:"Hancock",type:"City",lat:44.543,lon:-68.420,pop:8399,area:78.1,inc:1800},
+{name:"Presque Isle",county:"Aroostook",type:"City",lat:46.681,lon:-68.015,pop:8797,area:75.7,inc:1859},
+{name:"Old Town",county:"Penobscot",type:"City",lat:44.949,lon:-68.710,pop:7431,area:43.2,inc:1840},
+{name:"Caribou",county:"Aroostook",type:"City",lat:46.862,lon:-68.012,pop:7396,area:65.2,inc:1859},
+{name:"Skowhegan",county:"Somerset",type:"Town",lat:44.766,lon:-69.721,pop:8620,area:57.7,inc:1823},
+{name:"Winslow",county:"Kennebec",type:"Town",lat:44.549,lon:-69.611,pop:7794,area:33.4,inc:1771},
+{name:"Freeport",county:"Cumberland",type:"Town",lat:43.857,lon:-70.103,pop:9349,area:34.1,inc:1789},
+{name:"Rockland",county:"Knox",type:"City",lat:44.104,lon:-69.108,pop:6936,area:8.2,inc:1854},
+{name:"Belfast",county:"Waldo",type:"City",lat:44.426,lon:-69.007,pop:6938,area:34.6,inc:1773},
+{name:"Camden",county:"Knox",type:"Town",lat:44.210,lon:-69.065,pop:5232,area:18.2,inc:1791},
+{name:"Rockport",county:"Knox",type:"Town",lat:44.183,lon:-69.075,pop:3767,area:16.5,inc:1891},
+{name:"Bar Harbor",county:"Hancock",type:"Town",lat:44.388,lon:-68.204,pop:5089,area:42.2,inc:1796},
+{name:"Bucksport",county:"Hancock",type:"Town",lat:44.573,lon:-68.791,pop:4944,area:51.5,inc:1792},
+{name:"Blue Hill",county:"Hancock",type:"Town",lat:44.415,lon:-68.599,pop:2792,area:34.7,inc:1789},
+{name:"Deer Isle",county:"Hancock",type:"Town",lat:44.220,lon:-68.660,pop:1975,area:15.4,inc:1789},
+{name:"Winter Harbor",county:"Hancock",type:"Town",lat:44.393,lon:-68.084,pop:415,area:5.7,inc:1895},
+{name:"Farmington",county:"Franklin",type:"Town",lat:44.669,lon:-70.152,pop:7734,area:56.3,inc:1794},
+{name:"Jay",county:"Franklin",type:"Town",lat:44.512,lon:-70.219,pop:4408,area:39.6,inc:1795},
+{name:"Wilton",county:"Franklin",type:"Town",lat:44.596,lon:-70.226,pop:3897,area:35.1,inc:1803},
+{name:"Rangeley",county:"Franklin",type:"Town",lat:44.964,lon:-70.644,pop:1163,area:29.4,inc:1855},
+{name:"Rumford",county:"Oxford",type:"Town",lat:44.551,lon:-70.548,pop:5219,area:57.0,inc:1800},
+{name:"Norway",county:"Oxford",type:"Town",lat:44.212,lon:-70.542,pop:5077,area:45.0,inc:1797},
+{name:"Paris",county:"Oxford",type:"Town",lat:44.259,lon:-70.499,pop:5179,area:40.8,inc:1793},
+{name:"Bethel",county:"Oxford",type:"Town",lat:44.406,lon:-70.792,pop:2504,area:66.6,inc:1796},
+{name:"Bridgton",county:"Cumberland",type:"Town",lat:44.055,lon:-70.712,pop:5418,area:56.8,inc:1794},
+{name:"Fryeburg",county:"Oxford",type:"Town",lat:44.017,lon:-70.978,pop:3925,area:63.2,inc:1777},
+{name:"Mexico",county:"Oxford",type:"Town",lat:44.573,lon:-70.549,pop:2596,area:32.6,inc:1818},
+{name:"Dixfield",county:"Oxford",type:"Town",lat:44.531,lon:-70.443,pop:2437,area:37.5,inc:1803},
+{name:"Orono",county:"Penobscot",type:"Town",lat:44.883,lon:-68.671,pop:11834,area:19.7,inc:1806},
+{name:"Hampden",county:"Penobscot",type:"Town",lat:44.740,lon:-68.836,pop:7967,area:31.0,inc:1794},
+{name:"Brewer",county:"Penobscot",type:"City",lat:44.797,lon:-68.766,pop:9672,area:15.4,inc:1812},
+{name:"Hermon",county:"Penobscot",type:"Town",lat:44.804,lon:-68.899,pop:5480,area:35.8,inc:1814},
+{name:"Veazie",county:"Penobscot",type:"Town",lat:44.833,lon:-68.712,pop:1795,area:3.8,inc:1853},
+{name:"Millinocket",county:"Penobscot",type:"Town",lat:45.658,lon:-68.710,pop:4029,area:8.6,inc:1901},
+{name:"Lincoln",county:"Penobscot",type:"Town",lat:45.362,lon:-68.501,pop:4853,area:67.8,inc:1829},
+{name:"Dexter",county:"Penobscot",type:"Town",lat:45.021,lon:-69.288,pop:3796,area:39.7,inc:1816},
+{name:"Newport",county:"Penobscot",type:"Town",lat:44.834,lon:-69.279,pop:3251,area:32.8,inc:1814},
+{name:"Howland",county:"Penobscot",type:"Town",lat:45.240,lon:-68.663,pop:1082,area:19.2,inc:1826},
+{name:"Patten",county:"Penobscot",type:"Town",lat:46.001,lon:-68.459,pop:882,area:36.7,inc:1841},
+{name:"Dover-Foxcroft",county:"Piscataquis",type:"Town",lat:45.184,lon:-69.229,pop:4237,area:36.8,inc:1922},
+{name:"Milo",county:"Piscataquis",type:"Town",lat:45.271,lon:-68.985,pop:2247,area:41.6,inc:1823},
+{name:"Greenville",county:"Piscataquis",type:"Town",lat:45.465,lon:-69.596,pop:1623,area:56.6,inc:1836},
+{name:"Guilford",county:"Piscataquis",type:"Town",lat:45.172,lon:-69.398,pop:1544,area:35.7,inc:1816},
+{name:"Sebec",county:"Piscataquis",type:"Town",lat:45.221,lon:-69.204,pop:697,area:35.5,inc:1812},
+{name:"Winthrop",county:"Kennebec",type:"Town",lat:44.307,lon:-69.973,pop:6152,area:29.2,inc:1771},
+{name:"Gardiner",county:"Kennebec",type:"City",lat:44.232,lon:-69.777,pop:5961,area:13.6,inc:1850},
+{name:"Hallowell",county:"Kennebec",type:"City",lat:44.286,lon:-69.797,pop:2570,area:8.4,inc:1850},
+{name:"Oakland",county:"Kennebec",type:"Town",lat:44.548,lon:-69.729,pop:6660,area:35.6,inc:1873},
+{name:"Belgrade",county:"Kennebec",type:"Town",lat:44.454,lon:-69.828,pop:3250,area:43.2,inc:1796},
+{name:"China",county:"Kennebec",type:"Town",lat:44.363,lon:-69.541,pop:4523,area:47.2,inc:1818},
+{name:"Vassalboro",county:"Kennebec",type:"Town",lat:44.442,lon:-69.679,pop:4670,area:44.6,inc:1771},
+{name:"Manchester",county:"Kennebec",type:"Town",lat:44.313,lon:-69.879,pop:2596,area:16.8,inc:1850},
+{name:"Damariscotta",county:"Lincoln",type:"Town",lat:44.033,lon:-69.505,pop:2218,area:15.0,inc:1848},
+{name:"Boothbay Harbor",county:"Lincoln",type:"Town",lat:43.852,lon:-69.628,pop:2076,area:5.9,inc:1889},
+{name:"Boothbay",county:"Lincoln",type:"Town",lat:43.880,lon:-69.635,pop:3138,area:20.4,inc:1764},
+{name:"Waldoboro",county:"Lincoln",type:"Town",lat:44.100,lon:-69.377,pop:5154,area:71.5,inc:1773},
+{name:"Wiscasset",county:"Lincoln",type:"Town",lat:44.001,lon:-69.665,pop:3742,area:34.5,inc:1802},
+{name:"Newcastle",county:"Lincoln",type:"Town",lat:44.048,lon:-69.539,pop:1794,area:20.8,inc:1753},
+{name:"Bristol",county:"Lincoln",type:"Town",lat:43.960,lon:-69.505,pop:2705,area:32.3,inc:1765},
+{name:"Bowdoinham",county:"Sagadahoc",type:"Town",lat:44.032,lon:-69.898,pop:3162,area:36.2,inc:1762},
+{name:"Topsham",county:"Sagadahoc",type:"Town",lat:43.949,lon:-69.973,pop:9518,area:31.9,inc:1764},
+{name:"Richmond",county:"Sagadahoc",type:"Town",lat:44.093,lon:-69.800,pop:3441,area:19.2,inc:1823},
+{name:"Georgetown",county:"Sagadahoc",type:"Town",lat:43.822,lon:-69.750,pop:1039,area:17.5,inc:1716},
+{name:"Madison",county:"Somerset",type:"Town",lat:44.795,lon:-69.874,pop:4726,area:51.9,inc:1804},
+{name:"Fairfield",county:"Somerset",type:"Town",lat:44.590,lon:-69.601,pop:6488,area:46.8,inc:1788},
+{name:"Norridgewock",county:"Somerset",type:"Town",lat:44.712,lon:-69.788,pop:3278,area:50.0,inc:1788},
+{name:"Pittsfield",county:"Somerset",type:"Town",lat:44.783,lon:-69.383,pop:3901,area:36.5,inc:1819},
+{name:"Jackman",county:"Somerset",type:"Town",lat:45.634,lon:-70.253,pop:826,area:66.8,inc:1895},
+{name:"Bingham",county:"Somerset",type:"Town",lat:45.055,lon:-69.881,pop:866,area:36.8,inc:1812},
+{name:"Searsport",county:"Waldo",type:"Town",lat:44.460,lon:-68.925,pop:2691,area:22.1,inc:1845},
+{name:"Unity",county:"Waldo",type:"Town",lat:44.611,lon:-69.343,pop:2076,area:29.5,inc:1804},
+{name:"Freedom",county:"Waldo",type:"Town",lat:44.497,lon:-69.356,pop:711,area:22.2,inc:1813},
+{name:"Winterport",county:"Waldo",type:"Town",lat:44.638,lon:-68.845,pop:3372,area:35.9,inc:1860},
+{name:"Northport",county:"Waldo",type:"Town",lat:44.372,lon:-68.994,pop:1873,area:20.1,inc:1796},
+{name:"Machias",county:"Washington",type:"Town",lat:44.715,lon:-67.461,pop:2109,area:34.1,inc:1784},
+{name:"Calais",county:"Washington",type:"City",lat:45.190,lon:-67.279,pop:3079,area:29.4,inc:1850},
+{name:"Eastport",county:"Washington",type:"City",lat:44.906,lon:-66.989,pop:1288,area:3.9,inc:1798},
+{name:"Lubec",county:"Washington",type:"Town",lat:44.858,lon:-66.983,pop:1359,area:31.9,inc:1811},
+{name:"Milbridge",county:"Washington",type:"Town",lat:44.529,lon:-67.884,pop:1288,area:32.0,inc:1848},
+{name:"Jonesport",county:"Washington",type:"Town",lat:44.535,lon:-67.601,pop:1231,area:31.9,inc:1832},
+{name:"Baileyville",county:"Washington",type:"Town",lat:45.111,lon:-67.564,pop:1443,area:57.9,inc:1828},
+{name:"Kittery",county:"York",type:"Town",lat:43.088,lon:-70.749,pop:10148,area:22.6,inc:1647},
+{name:"York",county:"York",type:"Town",lat:43.163,lon:-70.644,pop:13723,area:52.1,inc:1652},
+{name:"Wells",county:"York",type:"Town",lat:43.324,lon:-70.580,pop:11314,area:36.4,inc:1653},
+{name:"Ogunquit",county:"York",type:"Town",lat:43.250,lon:-70.596,pop:1291,area:4.4,inc:1980},
+{name:"Kennebunkport",county:"York",type:"Town",lat:43.363,lon:-70.478,pop:3902,area:20.1,inc:1821},
+{name:"Berwick",county:"York",type:"Town",lat:43.281,lon:-70.864,pop:7950,area:31.5,inc:1713},
+{name:"North Berwick",county:"York",type:"Town",lat:43.304,lon:-70.732,pop:4978,area:38.0,inc:1831},
+{name:"Alfred",county:"York",type:"Town",lat:43.478,lon:-70.719,pop:3073,area:34.4,inc:1794},
+{name:"Buxton",county:"York",type:"Town",lat:43.647,lon:-70.517,pop:8961,area:43.6,inc:1772},
+{name:"Hollis",county:"York",type:"Town",lat:43.605,lon:-70.599,pop:4745,area:32.0,inc:1798},
+{name:"Standish",county:"Cumberland",type:"Town",lat:43.784,lon:-70.560,pop:10285,area:56.6,inc:1785},
+{name:"Raymond",county:"Cumberland",type:"Town",lat:43.897,lon:-70.473,pop:4838,area:34.4,inc:1803},
+{name:"Naples",county:"Cumberland",type:"Town",lat:43.987,lon:-70.605,pop:3928,area:26.1,inc:1834},
+{name:"Pownal",county:"Cumberland",type:"Town",lat:43.917,lon:-70.163,pop:1685,area:26.0,inc:1808},
+{name:"Harpswell",county:"Cumberland",type:"Town",lat:43.777,lon:-69.988,pop:5031,area:24.2,inc:1758},
+{name:"New Gloucester",county:"Cumberland",type:"Town",lat:43.951,lon:-70.281,pop:5676,area:47.1,inc:1774},
+{name:"Gray",county:"Cumberland",type:"Town",lat:43.892,lon:-70.334,pop:8339,area:37.5,inc:1778},
+{name:"Baldwin",county:"Cumberland",type:"Town",lat:43.892,lon:-70.703,pop:1698,area:35.9,inc:1802},
+{name:"Sebago",county:"Cumberland",type:"Town",lat:43.929,lon:-70.667,pop:1972,area:26.3,inc:1826},
+{name:"Houlton",county:"Aroostook",type:"Town",lat:46.126,lon:-67.840,pop:5967,area:35.5,inc:1831},
+{name:"Fort Fairfield",county:"Aroostook",type:"Town",lat:46.770,lon:-67.831,pop:3322,area:76.7,inc:1858},
+{name:"Fort Kent",county:"Aroostook",type:"Town",lat:47.258,lon:-68.590,pop:3934,area:19.8,inc:1869},
+{name:"Van Buren",county:"Aroostook",type:"Town",lat:47.161,lon:-67.941,pop:1874,area:33.9,inc:1881},
+{name:"Madawaska",county:"Aroostook",type:"Town",lat:47.347,lon:-68.325,pop:3708,area:37.6,inc:1869},
+{name:"Limestone",county:"Aroostook",type:"Town",lat:46.900,lon:-67.826,pop:2077,area:52.0,inc:1869},
+{name:"Ashland",county:"Aroostook",type:"Town",lat:46.630,lon:-68.408,pop:1202,area:63.8,inc:1862},
+{name:"Mars Hill",county:"Aroostook",type:"Town",lat:46.516,lon:-67.870,pop:1214,area:24.8,inc:1867},
+{name:"Island Falls",county:"Aroostook",type:"Town",lat:46.017,lon:-68.263,pop:678,area:36.3,inc:1843},
+{name:"Sherman",county:"Aroostook",type:"Town",lat:46.000,lon:-68.443,pop:757,area:56.5,inc:1862},
+{name:"Danforth",county:"Washington",type:"Town",lat:45.667,lon:-67.869,pop:518,area:44.9,inc:1860},
+{name:"Livermore Falls",county:"Androscoggin",type:"Town",lat:44.474,lon:-70.183,pop:3141,area:8.3,inc:1843},
+{name:"Livermore",county:"Androscoggin",type:"Town",lat:44.393,lon:-70.198,pop:2145,area:36.4,inc:1795},
+{name:"Poland",county:"Androscoggin",type:"Town",lat:44.030,lon:-70.395,pop:5901,area:39.9,inc:1795},
+{name:"Sabattus",county:"Androscoggin",type:"Town",lat:44.111,lon:-70.086,pop:5044,area:25.7,inc:1840},
+{name:"Leeds",county:"Androscoggin",type:"Town",lat:44.298,lon:-70.117,pop:2354,area:33.4,inc:1801},
+{name:"Durham",county:"Androscoggin",type:"Town",lat:43.986,lon:-70.111,pop:3865,area:33.8,inc:1789},
+{name:"Greene",county:"Androscoggin",type:"Town",lat:44.192,lon:-70.129,pop:4497,area:34.5,inc:1788},
+{name:"Turner",county:"Androscoggin",type:"Town",lat:44.256,lon:-70.262,pop:5817,area:59.3,inc:1786},
+{name:"Hartland",county:"Somerset",type:"Town",lat:44.882,lon:-69.521,pop:1705,area:37.1,inc:1820},
+];
+
+const ALL_NAMES = Array.from(new Set([
+...TOWNS.map(t=>t.name),
+"Acton","Albion","Alexander","Allagash","Alna","Amherst","Amity","Andover","Appleton","Argyle",
+"Arrowsic","Arundel","Athens","Atkinson","Aurora","Avon","Beals","Beaver Cove",
+"Beddington","Benedicta","Benton","Blaine","Blanchard","Bowdoin","Bradford","Bradley",
+"Bremen","Brooklin","Brooks","Brooksville","Brownfield","Brownville","Burlington","Byron","Cambridge",
+"Canaan","Canton","Carmel","Carrabassett Valley","Castine",
+"Casco","Castle Hill","Charleston","Charlotte","Chelsea","Cherryfield","Chesterville","Chester",
+"Clifton","Clinton","Columbia","Columbia Falls","Corinna","Corinth","Cornish","Cornville","Crystal",
+"Cumberland","Cushing","Cutler","Deblois","Dedham","Denmark","Detroit","Dennysville",
+"Dixmont","Dresden","Dyer Brook","East Machias","East Millinocket","Eddington","Edgecomb","Eliot",
+"Embden","Enfield","Etna","Exeter","Fayette","Frankfort","Franklin","Frenchville","Friendship",
+"Garland","Glenburn","Grand Isle","Greenbush","Greenwood",
+"Hamlin","Hammond","Hancock","Hanover","Harmony","Harrington","Haynesville","Hersey",
+"Hiram","Hodgdon","Holden","Hope","Hudson","Industry","Kenduskeag","Kingfield","Kingman",
+"Knox","Lagrange","Lakeville","Lamoine","Lebanon","Lee","Levant","Liberty",
+"Limington","Lincolnville","Linneus","Lisbon","Litchfield","Lovell","Lowell","Ludlow",
+"Machiasport","Mapleton","Mariaville","Marion","Mattawamkeag","Maxfield","Mechanic Falls","Medway",
+"Merrill","Mercer","Minot","Monhegan","Monmouth","Monroe","Monson","Monticello",
+"Moscow","Mount Chase","Mount Desert","Mount Vernon","New Canada","New Limerick",
+"New Portland","New Sharon","New Sweden","New Vineyard","Newburgh","Newfield","Nobleboro",
+"North Yarmouth","Northfield","Oakfield","Orient","Orland","Osborn","Otis",
+"Oxford","Palermo","Palmyra","Parsonsfield","Passadumkeag","Peru","Phillips",
+"Phippsburg","Plymouth","Pittston","Porter",
+"Princeton","Prospect","Randolph","Readfield","Robbinston","Rome","Roque Bluffs",
+"Roxbury","Saint Agatha","Saint Albans","Saint Francis","Sangerville","Shapleigh",
+"Shirley","Smithfield","Solon","Somerville","Sorrento","South Berwick","South Bristol","South Thomaston",
+"Southport","Southwest Harbor","Springfield","Stacyville","Starks","Steuben","Stockholm","Stockton Springs",
+"Stoneham","Stonington","Stow","Strong","Sullivan","Sumner","Surry","Swanville",
+"Sweden","Talmadge","Temple","Tremont","Trenton","Troy","Union","Upton",
+"Vanceboro","Vienna","Vinalhaven","Wade","Waite","Waldo","Wales","Wallagrass","Waltham",
+"Warren","Washburn","Washington","Waterboro","Weld","Wellington","West Bath","West Forks",
+"West Gardiner","West Paris","Westfield","Westport Island","Whiting","Whitefield",
+"Whitneyville","Windsor","Winn","Woodland","Woodstock","Woodville","Woolwich",
+]));
+const NAME_SET = new Set(ALL_NAMES.map(n=>n.toLowerCase()));
+
+/* ============================= UTIL ============================= */
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function seedFromDate(dstr){
+  let h=0;
+  for(let i=0;i<dstr.length;i++){h=(h*31+dstr.charCodeAt(i))|0;}
+  return h>>>0;
+}
+function todayStr(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function rngPick(rng,arr){return arr[Math.floor(rng()*arr.length)];}
+function shuffle(rng,arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function haversineMiles(a,b){
+  const R=3958.8;
+  const toRad=x=>x*Math.PI/180;
+  const dLat=toRad(b.lat-a.lat), dLon=toRad(b.lon-a.lon);
+  const la1=toRad(a.lat), la2=toRad(b.lat);
+  const h=Math.sin(dLat/2)**2 + Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)**2;
+  return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+}
+function closenessScore(pctErr){
+  // pctErr = |guess-actual|/actual
+  if(pctErr<=0.02) return 100;
+  if(pctErr<=0.05) return 90;
+  if(pctErr<=0.10) return 75;
+  if(pctErr<=0.20) return 55;
+  if(pctErr<=0.35) return 35;
+  if(pctErr<=0.60) return 15;
+  return 5;
+}
+function yearScore(diff){
+  diff=Math.abs(diff);
+  if(diff===0) return 100;
+  if(diff<=3) return 90;
+  if(diff<=7) return 75;
+  if(diff<=15) return 55;
+  if(diff<=30) return 35;
+  if(diff<=60) return 15;
+  return 5;
+}
+
+/* ============================= MAP OUTLINE ============================= */
+// Real Maine boundary, decoded from the U.S. Census Bureau cartographic state
+// boundaries (2017 edition) via the topojson/us-atlas dataset — not hand-drawn.
+const BOUNDS = {lonMin:-71.20,lonMax:-66.90,latMin:42.90,latMax:47.60};
+const MAP_W=340, MAP_H= Math.round(340*(BOUNDS.latMax-BOUNDS.latMin)/(BOUNDS.lonMax-BOUNDS.lonMin));
+function project(lat,lon){
+  const x=(lon-BOUNDS.lonMin)/(BOUNDS.lonMax-BOUNDS.lonMin)*MAP_W;
+  const y=(BOUNDS.latMax-lat)/(BOUNDS.latMax-BOUNDS.latMin)*MAP_H;
+  return [x,y];
+}
+const OUTLINE=[
+[-70.7040,43.0594],[-70.8296,43.1290],[-70.8296,43.1883],[-70.8081,43.2244],[-70.9553,43.3343],[-70.9876,43.3799],[-70.9588,43.4666],[-70.9732,43.4752],
+[-70.9517,43.5508],[-70.9732,43.5706],[-70.9911,43.8395],[-70.9911,43.9159],[-71.0306,44.6556],[-71.0845,45.3059],[-71.0091,45.3188],[-71.0091,45.3471],
+[-70.9194,45.3119],[-70.9229,45.2792],[-70.8978,45.2423],[-70.8583,45.2294],[-70.8117,45.3024],[-70.8045,45.3763],[-70.8260,45.4004],[-70.7830,45.4313],
+[-70.7543,45.4287],[-70.7112,45.3909],[-70.6358,45.3832],[-70.6322,45.4167],[-70.7184,45.4880],[-70.7219,45.5155],[-70.6430,45.6074],[-70.5927,45.6306],
+[-70.5533,45.6675],[-70.5245,45.6667],[-70.4707,45.7019],[-70.3846,45.7345],[-70.4169,45.7955],[-70.3415,45.8522],[-70.2589,45.8909],[-70.2410,45.9390],
+[-70.2661,45.9631],[-70.3164,45.9631],[-70.3164,46.0197],[-70.2805,46.0524],[-70.3092,46.0644],[-70.2553,46.1082],[-70.2374,46.1477],[-70.2912,46.1855],
+[-70.2338,46.2843],[-70.2051,46.2998],[-70.2087,46.3316],[-70.1477,46.3591],[-70.0974,46.4098],[-70.0579,46.4166],[-69.9969,46.6950],[-69.2252,47.4595],
+[-69.1786,47.4570],[-69.0816,47.4243],[-69.0422,47.4277],[-69.0529,47.3779],[-69.0493,47.2568],[-69.0350,47.2413],[-68.9022,47.1786],[-68.8124,47.2156],
+[-68.7191,47.2413],[-68.6186,47.2431],[-68.5791,47.2877],[-68.4715,47.2972],[-68.3817,47.2869],[-68.3817,47.3401],[-68.3243,47.3599],[-68.2346,47.3547],
+[-68.1520,47.3238],[-68.1377,47.2963],[-68.0192,47.2379],[-67.8900,47.1245],[-67.8900,47.1116],[-67.7895,47.0678],[-67.7895,46.5996],[-67.7787,46.0043],
+[-67.7823,45.9433],[-67.7500,45.9175],[-67.8039,45.8840],[-67.7536,45.8239],[-67.8074,45.7947],[-67.8039,45.6778],[-67.7213,45.6624],[-67.7105,45.6796],
+[-67.6746,45.6306],[-67.6064,45.6065],[-67.4988,45.5868],[-67.4485,45.6031],[-67.4198,45.5498],[-67.4162,45.5017],[-67.4629,45.5086],[-67.5024,45.4897],
+[-67.4772,45.4313],[-67.4198,45.3772],[-67.4521,45.3145],[-67.4880,45.2792],[-67.4054,45.1796],[-67.4054,45.1598],[-67.3408,45.1255],[-67.2942,45.1495],
+[-67.2906,45.1890],[-67.2260,45.1633],[-67.1578,45.1607],[-67.1111,45.1126],[-67.0896,45.0688],[-67.1183,45.0567],[-67.0824,45.0293],[-67.0393,44.9451],
+[-66.9855,44.9124],[-66.9819,44.8111],[-67.0250,44.7681],[-67.0609,44.7698],[-67.0752,44.7423],[-67.1901,44.6453],[-67.2762,44.6238],[-67.2619,44.6049],
+[-67.3157,44.5980],[-67.2942,44.6341],[-67.3085,44.7071],[-67.4054,44.6813],[-67.3624,44.6315],[-67.4054,44.5946],[-67.4449,44.6057],[-67.4916,44.5559],
+[-67.5382,44.5714],[-67.5741,44.5611],[-67.5670,44.5310],[-67.5095,44.4966],[-67.5885,44.4477],[-67.6352,44.4872],[-67.6567,44.5362],[-67.7034,44.5276],
+[-67.7141,44.4949],[-67.7428,44.4975],[-67.7680,44.5482],[-67.7931,44.4949],[-67.8254,44.4829],[-67.8541,44.4193],[-67.8792,44.4356],[-67.9008,44.3944],
+[-67.9151,44.4305],[-67.9869,44.3867],[-68.0049,44.4099],[-68.0479,44.3308],[-68.1054,44.3643],[-68.1054,44.3953],[-68.1412,44.3772],[-68.1807,44.3850],
+[-68.1735,44.3283],[-68.2310,44.2673],[-68.1915,44.2389],[-68.3171,44.2252],[-68.3997,44.2527],[-68.4571,44.3446],[-68.4356,44.3695],[-68.3566,44.3927],
+[-68.3889,44.4313],[-68.4356,44.4013],[-68.4284,44.4391],[-68.4643,44.4365],[-68.4607,44.3781],[-68.4786,44.3781],[-68.4786,44.4331],[-68.5648,44.3850],
+[-68.5468,44.3549],[-68.5684,44.3180],[-68.5181,44.2604],[-68.5289,44.2217],[-68.6114,44.1556],[-68.5791,44.1461],[-68.6222,44.1195],[-68.5827,44.0714],
+[-68.6007,44.0121],[-68.6581,44.0035],[-68.6689,44.0766],[-68.6473,44.0800],[-68.6581,44.1272],[-68.7191,44.1659],[-68.7335,44.2209],[-68.6796,44.2647],
+[-68.7478,44.2991],[-68.7263,44.3214],[-68.7622,44.3300],[-68.8268,44.3119],[-68.8232,44.4090],[-68.7837,44.4468],[-68.7801,44.4898],[-68.8053,44.5018],
+[-68.8304,44.4623],[-68.8806,44.4279],[-68.9201,44.4563],[-68.9452,44.4288],[-68.9991,44.4253],[-68.9488,44.3558],[-68.9596,44.3145],[-69.0027,44.2948],
+[-69.0386,44.2338],[-69.0529,44.1719],[-69.0996,44.1049],[-69.0314,44.0791],[-69.0781,44.0551],[-69.0422,44.0061],[-69.0781,43.9735],[-69.1750,43.9769],
+[-69.2216,43.9151],[-69.2755,43.9142],[-69.2826,43.8644],[-69.3221,43.8566],[-69.3221,43.9013],[-69.2970,43.9331],[-69.3293,43.9460],[-69.3401,43.9202],
+[-69.3831,43.9090],[-69.3652,43.9649],[-69.4298,43.9571],[-69.4262,43.9125],[-69.4836,43.8807],[-69.5016,43.8377],[-69.5447,43.8816],[-69.5518,43.8412],
+[-69.6057,43.8137],[-69.6487,43.8360],[-69.6595,43.7793],[-69.7062,43.8231],[-69.7528,43.7441],[-69.8354,43.7209],[-69.8533,43.7046],[-69.8713,43.7759],
+[-69.9287,43.7802],[-69.9826,43.7441],[-70.0005,43.7106],[-70.0723,43.7140],[-70.0974,43.6719],[-70.1692,43.6754],[-70.2051,43.6333],[-70.2159,43.5903],
+[-70.1979,43.5654],[-70.2266,43.5379],[-70.2733,43.5628],[-70.3522,43.5362],[-70.3846,43.4967],[-70.3630,43.4391],[-70.3917,43.4022],[-70.4276,43.3893],
+[-70.4169,43.3610],[-70.4671,43.3403],[-70.5174,43.3438],[-70.5533,43.3223],[-70.5927,43.2381],[-70.5748,43.2218],[-70.6250,43.1531],[-70.6214,43.1342],
+[-70.6717,43.0706],[-70.7040,43.0594]
+];
+function outlinePath(){
+  return OUTLINE.map((p,i)=>{
+    const [x,y]=project(p[1],p[0]);
+    return (i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1);
+  }).join(' ')+' Z';
+}
+
+// County boundaries (largest ring per county — a few outlying islands are
+// omitted for clarity), same Census-derived source as the state outline.
+const COUNTY_LINES = {
+"Androscoggin":[[-70.2374,44.4588],[-70.2015,44.4777],[-70.1297,44.4872],[-70.1010,44.3841],[-70.1333,44.3712],[-70.0759,44.2982],[-70.0759,44.2063],[-69.9933,44.1805],[-70.0256,44.1307],[-70.0041,44.1247],[-70.0507,43.9907],[-70.0328,43.9760],[-70.0795,43.9262],[-70.1189,43.9082],[-70.1979,43.9460],[-70.3164,44.0370],[-70.3630,43.9864],[-70.4025,43.9898],[-70.4815,44.0319],[-70.4851,44.0602],[-70.3343,44.2106],[-70.3235,44.2080],[-70.2661,44.3626],[-70.2733,44.4408],[-70.2374,44.4588]],
+"Aroostook":[[-67.8039,45.6804],[-68.0479,45.6400],[-68.2597,45.6048],[-68.2561,45.5980],[-68.4104,45.5730],[-68.4320,45.5782],[-68.4248,45.8711],[-68.4356,46.0429],[-68.4356,46.3823],[-68.6940,46.3823],[-68.6940,46.3952],[-68.8196,46.3960],[-68.8196,46.5721],[-69.7205,46.5738],[-70.0220,46.5738],[-69.9969,46.6950],[-69.2252,47.4595],[-69.1786,47.4570],[-69.0816,47.4243],[-69.0422,47.4277],[-69.0529,47.3779],[-69.0493,47.2568],[-69.0350,47.2413],[-68.9022,47.1786],[-68.8124,47.2156],[-68.7191,47.2413],[-68.6186,47.2431],[-68.5791,47.2877],[-68.4715,47.2972],[-68.3817,47.2869],[-68.3817,47.3401],[-68.3243,47.3599],[-68.2346,47.3547],[-68.1520,47.3238],[-68.1377,47.2963],[-68.0192,47.2379],[-67.8900,47.1245],[-67.8900,47.1116],[-67.7895,47.0678],[-67.7895,46.5996],[-67.7787,46.0043],[-67.7823,45.9433],[-67.7500,45.9175],[-67.8039,45.8840],[-67.7536,45.8239],[-67.8074,45.7947],[-67.8039,45.6804]],
+"Cumberland":[[-70.4815,44.0319],[-70.4025,43.9898],[-70.3630,43.9864],[-70.3164,44.0370],[-70.1979,43.9460],[-70.1189,43.9082],[-70.0795,43.9262],[-70.0328,43.9760],[-69.9790,43.9151],[-69.9323,43.9116],[-69.8749,43.9537],[-69.8569,43.9451],[-69.8964,43.8661],[-69.8749,43.8515],[-69.8856,43.7767],[-69.9287,43.7802],[-69.9826,43.7441],[-70.0005,43.7106],[-70.0723,43.7140],[-70.0974,43.6719],[-70.1692,43.6754],[-70.2051,43.6333],[-70.2159,43.5903],[-70.1979,43.5654],[-70.2266,43.5379],[-70.2733,43.5628],[-70.3522,43.5353],[-70.4922,43.6067],[-70.4563,43.6427],[-70.5461,43.7132],[-70.5784,43.6874],[-70.6573,43.7011],[-70.6430,43.7553],[-70.6538,43.7879],[-70.6968,43.8051],[-70.7650,43.7922],[-70.7830,43.8145],[-70.7973,43.8635],[-70.7435,43.8858],[-70.7578,43.9065],[-70.7148,43.9614],[-70.7937,44.0405],[-70.8476,44.0499],[-70.8583,44.0955],[-70.8224,44.0774],[-70.6250,44.1711],[-70.5856,44.1238],[-70.6071,44.1015],[-70.5963,44.0319],[-70.5425,44.0053],[-70.5102,44.0413],[-70.4815,44.0319]],
+"Franklin":[[-70.5533,45.6675],[-70.5066,45.5138],[-70.5174,45.5120],[-70.4169,45.1444],[-70.3128,45.1650],[-70.2948,45.1100],[-70.1584,45.1280],[-70.1118,44.9476],[-70.1512,44.9416],[-70.1297,44.8506],[-70.0328,44.8643],[-69.9969,44.6779],[-69.9610,44.6813],[-69.9287,44.6109],[-69.9538,44.5748],[-70.0400,44.5886],[-70.0723,44.5293],[-70.0364,44.5078],[-70.0436,44.4855],[-70.1297,44.4872],[-70.2015,44.4777],[-70.2374,44.4588],[-70.2517,44.5035],[-70.2805,44.5052],[-70.2805,44.5697],[-70.5497,44.6109],[-70.5102,44.6272],[-70.6143,44.7956],[-70.7686,44.7320],[-70.7722,44.8394],[-70.8045,44.9253],[-70.8224,45.0138],[-70.7794,45.0181],[-70.8332,45.2749],[-70.8117,45.3024],[-70.8045,45.3763],[-70.8260,45.4004],[-70.7830,45.4313],[-70.7543,45.4287],[-70.7112,45.3909],[-70.6358,45.3832],[-70.6322,45.4167],[-70.7184,45.4880],[-70.7219,45.5155],[-70.6430,45.6074],[-70.5927,45.6306],[-70.5533,45.6675]],
+"Hancock":[[-68.8160,44.6839],[-68.7442,44.6607],[-68.6904,44.7217],[-68.6473,44.7037],[-68.6150,44.7406],[-68.4463,44.7629],[-68.5002,44.9811],[-68.3745,44.9975],[-68.3961,45.0834],[-68.2705,45.0997],[-68.3028,45.2217],[-68.0551,45.2526],[-68.0228,45.1435],[-67.9833,44.9562],[-68.1054,44.9391],[-68.0336,44.6745],[-68.0156,44.6770],[-67.9941,44.5920],[-68.0156,44.5894],[-67.9833,44.4734],[-67.9582,44.4150],[-67.9869,44.3867],[-68.0049,44.4099],[-68.0479,44.3308],[-68.1054,44.3643],[-68.1054,44.3953],[-68.1412,44.3772],[-68.1807,44.3850],[-68.1735,44.3283],[-68.2310,44.2673],[-68.1915,44.2389],[-68.3171,44.2252],[-68.3997,44.2527],[-68.4571,44.3446],[-68.4356,44.3695],[-68.3566,44.3927],[-68.3889,44.4313],[-68.4356,44.4013],[-68.4284,44.4391],[-68.4643,44.4365],[-68.4607,44.3781],[-68.4786,44.3781],[-68.4786,44.4331],[-68.5648,44.3850],[-68.5468,44.3549],[-68.5684,44.3180],[-68.5181,44.2604],[-68.5289,44.2217],[-68.6114,44.1556],[-68.5791,44.1461],[-68.6222,44.1126],[-68.6581,44.1204],[-68.7191,44.1659],[-68.7335,44.2209],[-68.6796,44.2647],[-68.7478,44.2991],[-68.7263,44.3214],[-68.7622,44.3300],[-68.8268,44.3119],[-68.8232,44.4090],[-68.7837,44.4468],[-68.7801,44.4898],[-68.8017,44.5250],[-68.8124,44.5731],[-68.8483,44.6195],[-68.8160,44.6839]],
+"Kennebec":[[-70.1297,44.4872],[-70.0436,44.4855],[-70.0364,44.5078],[-70.0723,44.5293],[-70.0400,44.5886],[-69.9538,44.5748],[-69.9287,44.6109],[-69.8533,44.6212],[-69.7923,44.5774],[-69.7780,44.6083],[-69.6057,44.5774],[-69.5806,44.6212],[-69.6272,44.6719],[-69.6272,44.7011],[-69.4836,44.7200],[-69.4729,44.6925],[-69.4442,44.6727],[-69.4621,44.6470],[-69.3939,44.6401],[-69.4154,44.5508],[-69.3724,44.5447],[-69.3975,44.4571],[-69.4442,44.4640],[-69.5052,44.3429],[-69.5231,44.2802],[-69.5482,44.2613],[-69.6487,44.2793],[-69.6667,44.2278],[-69.6559,44.1255],[-69.7564,44.1393],[-69.7636,44.1530],[-69.8533,44.1676],[-69.8964,44.1075],[-70.0041,44.1247],[-70.0256,44.1307],[-69.9933,44.1805],[-70.0759,44.2063],[-70.0759,44.2982],[-70.1333,44.3712],[-70.1010,44.3841],[-70.1297,44.4872]],
+"Knox":[[-69.4083,44.3283],[-69.4011,44.3429],[-69.3472,44.3085],[-69.2683,44.3643],[-69.1211,44.2552],[-69.0278,44.2492],[-69.0529,44.1719],[-69.0996,44.1049],[-69.0314,44.0791],[-69.0781,44.0551],[-69.0422,44.0061],[-69.0781,43.9735],[-69.1750,43.9769],[-69.2216,43.9151],[-69.2755,43.9142],[-69.2826,43.8644],[-69.3221,43.8566],[-69.3221,43.9013],[-69.2970,43.9331],[-69.3293,43.9460],[-69.3401,43.9202],[-69.3831,43.9090],[-69.3760,43.9614],[-69.3652,44.0130],[-69.3293,44.0061],[-69.3221,44.0336],[-69.2826,44.0525],[-69.3114,44.0955],[-69.3042,44.1324],[-69.3365,44.2097],[-69.4047,44.2106],[-69.4334,44.2269],[-69.4513,44.3137],[-69.4083,44.3283]],
+"Lincoln":[[-69.7564,44.1393],[-69.6559,44.1255],[-69.6667,44.2278],[-69.6487,44.2793],[-69.5482,44.2613],[-69.5231,44.2802],[-69.5052,44.3429],[-69.4083,44.3283],[-69.4513,44.3137],[-69.4334,44.2269],[-69.4047,44.2106],[-69.3365,44.2097],[-69.3042,44.1324],[-69.3114,44.0955],[-69.2826,44.0525],[-69.3221,44.0336],[-69.3293,44.0061],[-69.3652,44.0130],[-69.3760,43.9614],[-69.4298,43.9571],[-69.4262,43.9125],[-69.4836,43.8807],[-69.5016,43.8377],[-69.5447,43.8816],[-69.5518,43.8412],[-69.6057,43.8137],[-69.6487,43.8360],[-69.6595,43.7793],[-69.6990,43.8249],[-69.7421,43.8936],[-69.7062,43.9271],[-69.7205,43.9709],[-69.6990,44.0070],[-69.8139,44.0259],[-69.7887,44.0422],[-69.7564,44.1393]],
+"Oxford":[[-70.8332,45.2749],[-70.7794,45.0181],[-70.8224,45.0138],[-70.8045,44.9253],[-70.7722,44.8394],[-70.7686,44.7320],[-70.6143,44.7956],[-70.5102,44.6272],[-70.5497,44.6109],[-70.2805,44.5697],[-70.2805,44.5052],[-70.2517,44.5035],[-70.2374,44.4588],[-70.2733,44.4408],[-70.2661,44.3626],[-70.3235,44.2080],[-70.3343,44.2106],[-70.4851,44.0602],[-70.4815,44.0319],[-70.5102,44.0413],[-70.5425,44.0053],[-70.5963,44.0319],[-70.6071,44.1015],[-70.5856,44.1238],[-70.6250,44.1711],[-70.8224,44.0774],[-70.8583,44.0955],[-70.8476,44.0499],[-70.7937,44.0405],[-70.7148,43.9614],[-70.7578,43.9065],[-70.7435,43.8858],[-70.7973,43.8635],[-70.7830,43.8145],[-70.8871,43.8068],[-70.9588,43.7853],[-70.9876,43.7922],[-71.0091,44.2853],[-71.0306,44.6556],[-71.0845,45.3059],[-71.0091,45.3188],[-71.0091,45.3471],[-70.9194,45.3119],[-70.9229,45.2792],[-70.8978,45.2423],[-70.8583,45.2294],[-70.8332,45.2749]],
+"Penobscot":[[-69.3544,45.0731],[-68.8555,45.1426],[-68.8806,45.2251],[-68.7765,45.2406],[-68.8555,45.5275],[-68.9632,45.5120],[-68.9524,45.5816],[-68.9596,45.6624],[-68.8268,45.6847],[-68.8196,46.3960],[-68.6940,46.3952],[-68.6940,46.3823],[-68.4356,46.3823],[-68.4356,46.0429],[-68.4248,45.8711],[-68.4320,45.5782],[-68.4104,45.5730],[-68.2561,45.5980],[-68.2597,45.6048],[-68.0479,45.6400],[-67.9582,45.3531],[-67.9402,45.2681],[-68.0551,45.2526],[-68.3028,45.2217],[-68.2705,45.0997],[-68.3961,45.0834],[-68.3745,44.9975],[-68.5002,44.9811],[-68.4463,44.7629],[-68.6150,44.7406],[-68.6473,44.7037],[-68.6904,44.7217],[-68.7442,44.6607],[-68.8160,44.6839],[-68.8376,44.7020],[-69.1821,44.6444],[-69.2037,44.7294],[-69.2683,44.7217],[-69.2826,44.8093],[-69.3544,45.0731]],
+"Piscataquis":[[-69.7205,46.5738],[-68.8196,46.5721],[-68.8196,46.3960],[-68.8268,45.6847],[-68.9596,45.6624],[-68.9524,45.5816],[-68.9632,45.5120],[-68.8555,45.5275],[-68.7765,45.2406],[-68.8806,45.2251],[-68.8555,45.1426],[-69.3544,45.0731],[-69.5016,45.0542],[-69.5159,45.0250],[-69.6200,45.0112],[-69.6559,45.0997],[-69.7816,45.5430],[-69.7313,45.5670],[-69.7026,45.6280],[-69.7385,45.6787],[-69.7851,45.6924],[-69.7816,45.7698],[-69.7277,45.7620],[-69.7062,45.8540],[-69.7385,45.8832],[-69.6990,45.8857],[-69.6846,45.8514],[-69.6487,45.8634],[-69.6846,45.9837],[-69.7277,45.9768],[-69.7313,46.3943],[-69.7205,46.3943],[-69.7205,46.5738]],
+"Sagadahoc":[[-70.0041,44.1247],[-69.8964,44.1075],[-69.8533,44.1676],[-69.7636,44.1530],[-69.7564,44.1393],[-69.7887,44.0422],[-69.8139,44.0259],[-69.6990,44.0070],[-69.7205,43.9709],[-69.7062,43.9271],[-69.7421,43.8936],[-69.6990,43.8249],[-69.7528,43.7441],[-69.8354,43.7209],[-69.8533,43.7046],[-69.8605,43.7587],[-69.8856,43.7767],[-69.8749,43.8515],[-69.8964,43.8661],[-69.8569,43.9451],[-69.8749,43.9537],[-69.9323,43.9116],[-69.9790,43.9151],[-70.0328,43.9760],[-70.0507,43.9907],[-70.0041,44.1247]],
+"Somerset":[[-70.5533,45.6675],[-70.5245,45.6667],[-70.4707,45.7019],[-70.3846,45.7345],[-70.4169,45.7955],[-70.3415,45.8522],[-70.2589,45.8909],[-70.2410,45.9390],[-70.2661,45.9631],[-70.3164,45.9631],[-70.3164,46.0197],[-70.2805,46.0524],[-70.3092,46.0644],[-70.2553,46.1082],[-70.2374,46.1477],[-70.2912,46.1855],[-70.2338,46.2843],[-70.2051,46.2998],[-70.2087,46.3316],[-70.1477,46.3591],[-70.0974,46.4098],[-70.0579,46.4166],[-70.0220,46.5738],[-69.7205,46.5738],[-69.7205,46.3943],[-69.7313,46.3943],[-69.7277,45.9768],[-69.6846,45.9837],[-69.6487,45.8634],[-69.6846,45.8514],[-69.6990,45.8857],[-69.7385,45.8832],[-69.7062,45.8540],[-69.7277,45.7620],[-69.7816,45.7698],[-69.7851,45.6924],[-69.7385,45.6787],[-69.7026,45.6280],[-69.7313,45.5670],[-69.7816,45.5430],[-69.6559,45.0997],[-69.6200,45.0112],[-69.5159,45.0250],[-69.5016,45.0542],[-69.3544,45.0731],[-69.2826,44.8093],[-69.2683,44.7217],[-69.3257,44.7148],[-69.3437,44.7501],[-69.3867,44.7535],[-69.4154,44.7011],[-69.4729,44.6925],[-69.4836,44.7200],[-69.6272,44.7011],[-69.6272,44.6719],[-69.5806,44.6212],[-69.6057,44.5774],[-69.7780,44.6083],[-69.7923,44.5774],[-69.8533,44.6212],[-69.9287,44.6109],[-69.9610,44.6813],[-69.9969,44.6779],[-70.0328,44.8643],[-70.1297,44.8506],[-70.1512,44.9416],[-70.1118,44.9476],[-70.1584,45.1280],[-70.2948,45.1100],[-70.3128,45.1650],[-70.4169,45.1444],[-70.5174,45.5120],[-70.5066,45.5138],[-70.5533,45.6675]],
+"Waldo":[[-69.4729,44.6925],[-69.4154,44.7011],[-69.3867,44.7535],[-69.3437,44.7501],[-69.3257,44.7148],[-69.2683,44.7217],[-69.2037,44.7294],[-69.1821,44.6444],[-68.8376,44.7020],[-68.8160,44.6839],[-68.8483,44.6195],[-68.8124,44.5731],[-68.8017,44.5250],[-68.8304,44.4623],[-68.8806,44.4279],[-68.9201,44.4563],[-68.9452,44.4288],[-68.9991,44.4253],[-68.9488,44.3558],[-68.9596,44.3145],[-69.0027,44.2948],[-69.0278,44.2492],[-69.1211,44.2552],[-69.2683,44.3643],[-69.3472,44.3085],[-69.4011,44.3429],[-69.4083,44.3283],[-69.5052,44.3429],[-69.4442,44.4640],[-69.3975,44.4571],[-69.3724,44.5447],[-69.4154,44.5508],[-69.3939,44.6401],[-69.4621,44.6470],[-69.4442,44.6727],[-69.4729,44.6925]],
+"Washington":[[-68.0551,45.2526],[-67.9402,45.2681],[-67.9582,45.3531],[-68.0479,45.6400],[-67.8039,45.6804],[-67.7213,45.6624],[-67.7105,45.6796],[-67.6746,45.6306],[-67.6064,45.6065],[-67.4988,45.5868],[-67.4485,45.6031],[-67.4198,45.5498],[-67.4162,45.5017],[-67.4629,45.5086],[-67.5024,45.4897],[-67.4772,45.4313],[-67.4198,45.3772],[-67.4521,45.3145],[-67.4880,45.2792],[-67.4054,45.1796],[-67.4054,45.1598],[-67.3408,45.1255],[-67.2942,45.1495],[-67.2906,45.1890],[-67.2260,45.1633],[-67.1578,45.1607],[-67.1111,45.1126],[-67.0896,45.0688],[-67.1183,45.0567],[-67.0824,45.0293],[-67.0393,44.9451],[-66.9855,44.9124],[-66.9819,44.8111],[-67.0250,44.7681],[-67.0609,44.7698],[-67.0752,44.7423],[-67.1901,44.6453],[-67.2762,44.6238],[-67.2619,44.6049],[-67.3157,44.5980],[-67.2942,44.6341],[-67.3085,44.7071],[-67.4054,44.6813],[-67.3624,44.6315],[-67.4054,44.5946],[-67.4449,44.6057],[-67.4916,44.5559],[-67.5382,44.5714],[-67.5741,44.5611],[-67.5670,44.5310],[-67.5095,44.4966],[-67.5885,44.4477],[-67.6352,44.4872],[-67.6567,44.5362],[-67.7034,44.5276],[-67.7141,44.4949],[-67.7428,44.4975],[-67.7680,44.5482],[-67.7931,44.4949],[-67.8254,44.4829],[-67.8541,44.4193],[-67.8792,44.4356],[-67.9008,44.3944],[-67.9151,44.4305],[-67.9582,44.4150],[-67.9833,44.4734],[-68.0156,44.5894],[-67.9941,44.5920],[-68.0156,44.6770],[-68.0336,44.6745],[-68.1054,44.9391],[-67.9833,44.9562],[-68.0228,45.1435],[-68.0551,45.2526]],
+"York":[[-70.9876,43.7922],[-70.9588,43.7853],[-70.8871,43.8068],[-70.7830,43.8145],[-70.7650,43.7922],[-70.6968,43.8051],[-70.6538,43.7879],[-70.6430,43.7553],[-70.6573,43.7011],[-70.5784,43.6874],[-70.5461,43.7132],[-70.4563,43.6427],[-70.4922,43.6067],[-70.3522,43.5353],[-70.3846,43.4967],[-70.3630,43.4391],[-70.3917,43.4022],[-70.4276,43.3893],[-70.4169,43.3610],[-70.4671,43.3403],[-70.5174,43.3438],[-70.5533,43.3223],[-70.5927,43.2381],[-70.5748,43.2218],[-70.6250,43.1531],[-70.6214,43.1342],[-70.6717,43.0706],[-70.7040,43.0594],[-70.8189,43.1230],[-70.8296,43.1883],[-70.8081,43.2244],[-70.9553,43.3343],[-70.9876,43.3799],[-70.9588,43.4666],[-70.9624,43.5414],[-70.9732,43.5706],[-70.9876,43.7922]]
+};
+function countyLinesPaths(){
+  return Object.values(COUNTY_LINES).map(ring=>
+    ring.map((p,i)=>{
+      const [x,y]=project(p[1],p[0]);
+      return (i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1);
+    }).join(' ')+' Z'
+  ).join(' ');
+}
+
+/* ============================= STATE ============================= */
+let seedDate = todayStr();
+let rng = mulberry32(seedFromDate(seedDate));
+let puzzle = null;
+let roundIdx = 0;
+let scores = [0,0,0,0];
+let roundState = {};
+const TOTAL_ROUNDS=4;
+
+function buildPuzzle(dateStr){
+  const r = mulberry32(seedFromDate(dateStr));
+  // Round 1: pick a letter with enough names
+  const byLetter={};
+  ALL_NAMES.forEach(n=>{const L=n[0].toUpperCase(); (byLetter[L]=byLetter[L]||[]).push(n);});
+  const goodLetters=Object.keys(byLetter).filter(L=>byLetter[L].length>=6);
+  const letter=rngPick(r,goodLetters.sort());
+
+  // Round 2: town to locate
+  const q2town = rngPick(r,TOWNS);
+  let distractPool = TOWNS.filter(t=>t.name!==q2town.name);
+  const sameCounty = distractPool.filter(t=>t.county===q2town.county);
+  let distractors=[];
+  const pool1 = shuffle(r, sameCounty.length>=3? sameCounty : distractPool);
+  distractors = pool1.slice(0,3);
+  while(distractors.length<3){
+    const extra = rngPick(r,distractPool);
+    if(!distractors.includes(extra) && extra!==q2town) distractors.push(extra);
+  }
+  const q2options = shuffle(r,[q2town,...distractors]);
+
+  // Round 3: incorporation year
+  const q3town = rngPick(r,TOWNS);
+
+  // Round 4: alternate distance / area by day
+  const variant = Math.floor(seedFromDate(dateStr)/7)%2===0 ? 'distance':'area';
+  let q4data;
+  if(variant==='distance'){
+    const a=rngPick(r,TOWNS);
+    let b=rngPick(r,TOWNS);
+    let tries=0;
+    while(b.name===a.name && tries<20){b=rngPick(r,TOWNS);tries++;}
+    q4data={a,b,dist:haversineMiles(a,b)};
+  } else {
+    const t=rngPick(r,TOWNS);
+    q4data={town:t};
+  }
+
+  return {letter, q2town, q2options, q3town, q4variant:variant, q4data};
+}
+
+/* ============================= STORAGE ============================= */
+let storageOK = typeof window.storage !== 'undefined';
+let lsOK = (function(){
+  try{ const k='__the207_test__'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; }
+  catch(e){ return false; }
+})();
+const LS_PREFIX='the207:play:';
+
+async function saveResult(dateStr, total, breakdown){
+  const payload = JSON.stringify({total,breakdown,ts:Date.now()});
+  if(storageOK){
+    try{
+      const res = await window.storage.set('play:'+dateStr, payload, false);
+      if(res) return;
+      storageOK=false;
+    }catch(e){ storageOK=false; }
+  }
+  if(lsOK){
+    try{ localStorage.setItem(LS_PREFIX+dateStr, payload); }
+    catch(e){ console.warn('Score wasn\'t saved (local storage unavailable). Your result still shows below.'); }
+  }
+}
+async function loadResult(dateStr){
+  if(storageOK){
+    try{
+      const r = await window.storage.get('play:'+dateStr, false);
+      if(r) return JSON.parse(r.value);
+    }catch(e){ storageOK=false; }
+  }
+  if(lsOK){
+    try{
+      const raw = localStorage.getItem(LS_PREFIX+dateStr);
+      return raw ? JSON.parse(raw) : null;
+    }catch(e){ return null; }
+  }
+  return null;
+}
+async function loadAllPlayed(){
+  if(storageOK){
+    try{
+      const list = await window.storage.list('play:', false);
+      if(list) return list.keys.map(k=>k.replace('play:',''));
+    }catch(e){ storageOK=false; }
+  }
+  if(lsOK){
+    try{
+      const keys=[];
+      for(let i=0;i<localStorage.length;i++){
+        const k=localStorage.key(i);
+        if(k && k.startsWith(LS_PREFIX)) keys.push(k.replace(LS_PREFIX,''));
+      }
+      return keys;
+    }catch(e){ return []; }
+  }
+  return [];
+}
+
+/* ============================= RENDER SHELL ============================= */
+const cardEl=document.getElementById('card');
+const soundingsEl=document.getElementById('soundings');
+const dateBoxEl=document.getElementById('dateBox');
+
+function renderSoundings(){
+  soundingsEl.innerHTML='';
+  for(let i=0;i<TOTAL_ROUNDS;i++){
+    const d=document.createElement('div');
+    d.className='sounding'+(i<roundIdx?' done':(i===roundIdx?' current':''));
+    soundingsEl.appendChild(d);
+  }
+}
+function fmtDateHeader(dstr){
+  const d=new Date(dstr+'T12:00:00');
+  return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+}
+
+async function startPuzzle(dstr, isReplay){
+  seedDate=dstr;
+  puzzle = buildPuzzle(dstr);
+  roundIdx=0; scores=[0,0,0,0]; roundState={};
+  dateBoxEl.textContent = (isReplay? 'REPLAY · ':'')+fmtDateHeader(dstr);
+
+  if(!isReplay){
+    const prev = await loadResult(dstr);
+    if(prev){
+      showFinal(prev.total, prev.breakdown, true);
+      renderSoundings();
+      return;
+    }
+  }
+  renderSoundings();
+  renderRound();
+}
+
+function renderRound(){
+  renderSoundings();
+  if(roundIdx===0) renderRound1();
+  else if(roundIdx===1) renderRound2();
+  else if(roundIdx===2) renderRound3();
+  else if(roundIdx===3) renderRound4();
+}
+
+/* ============================= ROUND 1: LETTER SPRINT ============================= */
+function renderRound1(){
+  const letter=puzzle.letter;
+  const letterTotal = ALL_NAMES.filter(n=>n[0].toUpperCase()===letter).length;
+  const guessed=new Set();
+  let timeLeft=45;
+  let timerHandle=null;
+
+  cardEl.innerHTML = `
+    <div class="round-eyebrow">Round 1 · Letter Sprint</div>
+    <div class="round-title">Towns starting with "${letter}"</div>
+    <div class="round-sub"><b>${letterTotal}</b> towns on record start with "${letter}." You have 45 seconds — type as many as you can and hit Enter. Repeats don't count twice.</div>
+    <div class="timer" id="timer">0:45</div>
+    <input type="text" id="r1input" placeholder="Type a town…" autocomplete="off" disabled>
+    <div class="guesslist" id="r1chips"></div>
+    <button class="btn gold" id="r1start">Start 45-second timer</button>
+  `;
+  const timerEl=document.getElementById('timer');
+  const inputEl=document.getElementById('r1input');
+  const chipsEl=document.getElementById('r1chips');
+  const startBtn=document.getElementById('r1start');
+
+  function addChip(text,bad){
+    const c=document.createElement('span');
+    c.className='chip'+(bad?' bad':'');
+    c.textContent=text;
+    chipsEl.appendChild(c);
+  }
+  function submit(){
+    const raw=inputEl.value.trim();
+    inputEl.value='';
+    if(!raw) return;
+    const norm=raw.toLowerCase();
+    if(norm[0]!==letter.toLowerCase()){ addChip(raw,true); return; }
+    if(guessed.has(norm)){ return; }
+    guessed.add(norm);
+    if(NAME_SET.has(norm)){ addChip(raw,false); }
+    else { addChip(raw,true); }
+  }
+  inputEl.addEventListener('keydown',e=>{ if(e.key==='Enter') submit(); });
+
+  function finish(){
+    clearInterval(timerHandle);
+    inputEl.disabled=true;
+    let valid=0;
+    guessed.forEach(g=>{ if(NAME_SET.has(g)) valid++; });
+    const score=Math.min(100, valid*14);
+    scores[0]=score;
+    const missed = ALL_NAMES.filter(n=> n[0].toUpperCase()===letter && !guessed.has(n.toLowerCase()) ).sort();
+    const missedHtml = missed.length
+      ? `<div style="margin-top:12px;"><b>You missed (${missed.length}):</b><div class="guesslist" style="margin-top:6px;">${missed.map(n=>`<span class="chip">${n}</span>`).join('')}</div></div>`
+      : `<div style="margin-top:12px;">You got every one of them!</div>`;
+    showRoundFeedback(`You found <b>${valid}</b> of ${letterTotal} towns starting with "${letter}".${missedHtml}`, score, ()=>{ roundIdx=1; renderRound(); });
+  }
+
+  startBtn.addEventListener('click',()=>{
+    startBtn.remove();
+    inputEl.disabled=false;
+    inputEl.focus();
+    timerHandle=setInterval(()=>{
+      timeLeft--;
+      timerEl.textContent='0:'+String(timeLeft).padStart(2,'0');
+      if(timeLeft<=10) timerEl.classList.add('low');
+      if(timeLeft<=0){ finish(); }
+    },1000);
+  });
+}
+
+/* ============================= ROUND 2: WHERE IN MAINE ============================= */
+const R2_TIERS=[100,75,50,25];
+function renderRound2(){
+  const town=puzzle.q2town;
+  const [px,py]=project(town.lat,town.lon);
+  let attempt=0; // 0-indexed guess count so far
+  cardEl.innerHTML = `
+    <div class="round-eyebrow">Round 2 · Where in Maine</div>
+    <div class="round-title">What town is this?</div>
+    <div class="round-sub" id="r2status">One pin. First guess is worth 100 — each wrong guess lowers the next one.</div>
+    <svg class="mapsvg" viewBox="0 0 ${MAP_W} ${MAP_H}">
+      <path class="coast" d="${outlinePath()}"/>
+      <path class="countylines" d="${countyLinesPaths()}"/>
+      <circle class="pinring" cx="${px}" cy="${py}" r="6"/>
+      <circle class="pindot" cx="${px}" cy="${py}" r="6"/>
+    </svg>
+    <div class="mcgrid" id="r2opts"></div>
+  `;
+  const optsEl=document.getElementById('r2opts');
+  const statusEl=document.getElementById('r2status');
+  puzzle.q2options.forEach(opt=>{
+    const b=document.createElement('button');
+    b.className='mcopt';
+    b.textContent=opt.name;
+    b.addEventListener('click',()=>{
+      if(b.disabled) return;
+      const correct = opt.name===town.name;
+      if(correct){
+        Array.from(optsEl.children).forEach(c=>c.disabled=true);
+        b.classList.add('correct');
+        const score=R2_TIERS[Math.min(attempt,R2_TIERS.length-1)];
+        scores[1]=score;
+        const guessWord = attempt===0?'first guess':(attempt===1?'second guess':(attempt===2?'third guess':'last guess'));
+        showRoundFeedback(`Correct on your ${guessWord} — that's <b>${town.name}</b>, ${town.county} County.`, score, ()=>{ roundIdx=2; renderRound(); });
+      } else {
+        b.disabled=true;
+        b.classList.add('wrong');
+        attempt++;
+        const remaining = Array.from(optsEl.children).filter(c=>!c.disabled);
+        if(remaining.length===1){
+          // only the correct one left — reveal it but still let them click to lock in the score
+          statusEl.innerHTML = `Not that one. One option left — worth <b>${R2_TIERS[Math.min(attempt,R2_TIERS.length-1)]} pts</b>.`;
+        } else {
+          statusEl.innerHTML = `Not that one. Next correct guess is worth <b>${R2_TIERS[Math.min(attempt,R2_TIERS.length-1)]} pts</b>.`;
+        }
+      }
+    });
+    optsEl.appendChild(b);
+  });
+}
+
+/* ============================= ROUND 3: WHAT YEAR ============================= */
+function renderRound3(){
+  const town=puzzle.q3town;
+  cardEl.innerHTML = `
+    <div class="round-eyebrow">Round 3 · What Year</div>
+    <div class="round-title">When was ${town.name} incorporated?</div>
+    <div class="round-sub">${town.county} County. Closer guesses score higher.</div>
+    <input type="number" id="r3input" placeholder="e.g. 1802" inputmode="numeric">
+    <button class="btn gold" id="r3submit">Lock in guess</button>
+  `;
+  document.getElementById('r3submit').addEventListener('click',()=>{
+    const val=parseInt(document.getElementById('r3input').value,10);
+    if(!val){ return; }
+    const diff=val-town.inc;
+    const score=yearScore(diff);
+    scores[2]=score;
+    const dirtxt = diff===0?'Exact!':(diff>0? `${Math.abs(diff)} year${Math.abs(diff)===1?'':'s'} too late.` : `${Math.abs(diff)} year${Math.abs(diff)===1?'':'s'} too early.`);
+    showRoundFeedback(`${town.name} was incorporated in <b>${town.inc}</b>. ${dirtxt}`, score, ()=>{ roundIdx=3; renderRound(); });
+  });
+}
+
+/* ============================= ROUND 4: MEASURE UP ============================= */
+function renderRound4(){
+  if(puzzle.q4variant==='distance'){
+    const {a,b,dist}=puzzle.q4data;
+    const [ax,ay]=project(a.lat,a.lon);
+    const [bx,by]=project(b.lat,b.lon);
+    cardEl.innerHTML = `
+      <div class="round-eyebrow">Round 4 · Measure Up</div>
+      <div class="round-title">${a.name} to ${b.name}</div>
+      <div class="round-sub">Guess the straight-line distance, in miles.</div>
+      <svg class="mapsvg" viewBox="0 0 ${MAP_W} ${MAP_H}">
+        <path class="coast" d="${outlinePath()}"/>
+      <path class="countylines" d="${countyLinesPaths()}"/>
+        <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#b5432e" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <circle class="pindot" cx="${ax}" cy="${ay}" r="5.5"/>
+        <circle class="pindot" cx="${bx}" cy="${by}" r="5.5"/>
+      </svg>
+      <input type="number" id="r4input" placeholder="Miles" inputmode="decimal">
+      <button class="btn gold" id="r4submit">Lock in guess</button>
+    `;
+    document.getElementById('r4submit').addEventListener('click',()=>{
+      const val=parseFloat(document.getElementById('r4input').value);
+      if(!val && val!==0) return;
+      const pctErr=Math.abs(val-dist)/dist;
+      const score=closenessScore(pctErr);
+      scores[3]=score;
+      showRoundFeedback(`${a.name} to ${b.name} is about <b>${dist.toFixed(1)} miles</b> as the crow flies. You guessed ${val}.`, score, finishGame);
+    });
+  } else {
+    const {town}=puzzle.q4data;
+    const [tx,ty]=project(town.lat,town.lon);
+    cardEl.innerHTML = `
+      <div class="round-eyebrow">Round 4 · Measure Up</div>
+      <div class="round-title">How big is ${town.name}?</div>
+      <div class="round-sub">${town.county} County. Guess the land area, in square miles.</div>
+      <svg class="mapsvg" viewBox="0 0 ${MAP_W} ${MAP_H}">
+        <path class="coast" d="${outlinePath()}"/>
+      <path class="countylines" d="${countyLinesPaths()}"/>
+        <circle class="pinring" cx="${tx}" cy="${ty}" r="6"/>
+        <circle class="pindot" cx="${tx}" cy="${ty}" r="6"/>
+      </svg>
+      <input type="number" id="r4input" placeholder="Square miles" inputmode="decimal">
+      <button class="btn gold" id="r4submit">Lock in guess</button>
+    `;
+    document.getElementById('r4submit').addEventListener('click',()=>{
+      const val=parseFloat(document.getElementById('r4input').value);
+      if(!val && val!==0) return;
+      const pctErr=Math.abs(val-town.area)/town.area;
+      const score=closenessScore(pctErr);
+      scores[3]=score;
+      showRoundFeedback(`${town.name} covers about <b>${town.area} sq mi</b> of land. You guessed ${val}.`, score, finishGame);
+    });
+  }
+}
+
+/* ============================= SHARED FEEDBACK ============================= */
+function showRoundFeedback(html, score, onContinue){
+  const sub=document.querySelector('.round-sub');
+  const div=document.createElement('div');
+  div.className='feedback';
+  div.innerHTML=html;
+  cardEl.appendChild(div);
+  const sb=document.createElement('div');
+  sb.className='scorebadge';
+  sb.textContent='+'+score+' pts';
+  cardEl.appendChild(sb);
+  Array.from(cardEl.querySelectorAll('input,button')).forEach(el=>{ if(el.id!=='r1input') el.disabled=true; });
+  const cont=document.createElement('button');
+  cont.className='btn';
+  cont.textContent= roundIdx<3 ? 'Next round →' : 'See results →';
+  cont.addEventListener('click', onContinue);
+  cardEl.appendChild(cont);
+}
+
+/* ============================= FINAL RESULTS ============================= */
+async function finishGame(){
+  const total = scores.reduce((a,b)=>a+b,0);
+  await saveResult(seedDate, total, scores.slice());
+  roundIdx=4;
+  showFinal(total, scores, false);
+}
+
+function scoreLetter(total){
+  if(total>=360) return 'A';
+  if(total>=300) return 'B';
+  if(total>=220) return 'C';
+  if(total>=140) return 'D';
+  return 'F';
+}
+
+function showFinal(total, breakdown, alreadyPlayed){
+  renderSoundings();
+  Array.from(soundingsEl.children).forEach(c=>c.className='sounding done');
+  const labels=['Letter Sprint','Where in Maine','What Year','Measure Up'];
+  const rows = breakdown.map((s,i)=>`<div class="resultcell"><div class="k">${labels[i]}</div><div class="v">${s}</div></div>`).join('');
+  const shareEmoji=['🔤','📍','📅','📏'];
+  const shareLabels=['Letters','Map','Year','Measure'];
+  const shareLines = breakdown.map((s,i)=>{
+    const label=(shareEmoji[i]+' '+shareLabels[i]).padEnd(13,' ');
+    return label+String(s).padStart(3,' ');
+  }).join('\n');
+  const dateLabel=fmtDateHeader(seedDate);
+  const shareText = `The 207 — ${dateLabel}\n${shareLines}\n${'─'.repeat(16)}\n${total}/400 · Grade ${scoreLetter(total)}`;
+
+  cardEl.innerHTML=`
+    <div class="round-eyebrow">${alreadyPlayed? 'Already Played · ':''}Results</div>
+    <div class="round-title">${dateLabel}</div>
+    <div class="total">${total}<span style="font-size:20px;color:#8a8262;">/400</span></div>
+    <div class="totallabel">Grade ${scoreLetter(total)}</div>
+    <div class="resultgrid">${rows}</div>
+    <div class="sharebox" id="shareText">${shareText}</div>
+    <button class="btn gold" id="copyBtn">Copy score</button>
+    ${alreadyPlayed? '<button class="btn secondary" id="timeMachineBtn2">Play a past day</button>' : ''}
+  `;
+  document.getElementById('copyBtn').addEventListener('click',async()=>{
+    try{
+      await navigator.clipboard.writeText(shareText);
+      document.getElementById('copyBtn').textContent='Copied!';
+      setTimeout(()=>{document.getElementById('copyBtn').textContent='Copy score';},1500);
+    }catch(e){}
+  });
+  const tm2=document.getElementById('timeMachineBtn2');
+  if(tm2) tm2.addEventListener('click', openTimeMachine);
+}
+
+/* ============================= TIME MACHINE / STATS MODALS ============================= */
+async function openTimeMachine(){
+  const played = await loadAllPlayed();
+  const today=new Date();
+  const days=[];
+  for(let i=0;i<28;i++){
+    const d=new Date(today); d.setDate(d.getDate()-i);
+    const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    days.push(ds);
+  }
+  const backdrop=document.createElement('div');
+  backdrop.className='modal-backdrop';
+  backdrop.innerHTML=`
+    <div class="modal">
+      <h3>Time Machine</h3>
+      <div class="round-sub" style="margin-bottom:0;">Replay any of the last 28 days. Replays don't count toward your saved streak.</div>
+      <div class="datepick" id="daypick"></div>
+      <button class="btn secondary" id="closeModal" style="margin-top:16px;">Close</button>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+  const pick=backdrop.querySelector('#daypick');
+  days.forEach(ds=>{
+    const cell=document.createElement('div');
+    const dnum=new Date(ds+'T12:00:00').getDate();
+    cell.className='daycell'+(played.includes(ds)?' played':'')+(ds===todayStr()?' today':'');
+    cell.textContent=dnum;
+    cell.addEventListener('click',()=>{
+      document.body.removeChild(backdrop);
+      startPuzzle(ds, ds!==todayStr());
+    });
+    pick.appendChild(cell);
+  });
+  backdrop.querySelector('#closeModal').addEventListener('click',()=>document.body.removeChild(backdrop));
+  backdrop.addEventListener('click',e=>{ if(e.target===backdrop) document.body.removeChild(backdrop); });
+}
+
+async function openStats(){
+  const played = await loadAllPlayed();
+  let totals=[];
+  for(const ds of played){
+    const r = await loadResult(ds);
+    if(r) totals.push(r.total);
+  }
+  const avg = totals.length? Math.round(totals.reduce((a,b)=>a+b,0)/totals.length) : 0;
+  const best = totals.length? Math.max(...totals) : 0;
+  const backdrop=document.createElement('div');
+  backdrop.className='modal-backdrop';
+  backdrop.innerHTML=`
+    <div class="modal">
+      <h3>Your Stats</h3>
+      <div class="resultgrid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="resultcell"><div class="k">Played</div><div class="v">${totals.length}</div></div>
+        <div class="resultcell"><div class="k">Average</div><div class="v">${avg}</div></div>
+        <div class="resultcell"><div class="k">Best</div><div class="v">${best}</div></div>
+      </div>
+      <button class="btn secondary" id="closeModal2" style="margin-top:16px;">Close</button>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+  backdrop.querySelector('#closeModal2').addEventListener('click',()=>document.body.removeChild(backdrop));
+  backdrop.addEventListener('click',e=>{ if(e.target===backdrop) document.body.removeChild(backdrop); });
+}
+
+async function openScoring(){
+  const backdrop=document.createElement('div');
+  backdrop.className='modal-backdrop';
+  backdrop.innerHTML=`
+    <div class="modal">
+      <h3>How scoring works</h3>
+      <div class="round-sub" style="margin-bottom:14px;">Each round is worth up to 100 points, 400 total.</div>
+
+      <div class="round-title" style="font-size:16px;">Round 1 · Letter Sprint</div>
+      <div class="feedback" style="margin-top:2px;">14 points per valid, unique town name — capped at 100 (7 correct towns maxes it out). Misspellings, repeats, and towns starting with the wrong letter don't count.</div>
+
+      <div class="round-title" style="font-size:16px;margin-top:16px;">Round 2 · Where in Maine</div>
+      <div class="feedback" style="margin-top:2px;">Multiple chances, fewer points each time: 100 for the first guess, 75 for the second, 50 for the third, 25 if you need all four. Wrong options get eliminated as you go.</div>
+
+      <div class="round-title" style="font-size:16px;margin-top:16px;">Round 3 · What Year &amp; Round 4 · Measure Up</div>
+      <div class="feedback" style="margin-top:2px;">Both are closeness-scored — you're never just right or wrong.<br><br>
+      <b>Round 3</b> (year, scored by how many years off):<br>
+      Exact → 100 · within 3 → 90 · within 7 → 75 · within 15 → 55 · within 30 → 35 · within 60 → 15 · beyond → 5<br><br>
+      <b>Round 4</b> (distance or area, scored by % error):<br>
+      within 2% → 100 · within 5% → 90 · within 10% → 75 · within 20% → 55 · within 35% → 35 · within 60% → 15 · beyond → 5</div>
+
+      <button class="btn secondary" id="closeModal3" style="margin-top:18px;">Close</button>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+  backdrop.querySelector('#closeModal3').addEventListener('click',()=>document.body.removeChild(backdrop));
+  backdrop.addEventListener('click',e=>{ if(e.target===backdrop) document.body.removeChild(backdrop); });
+}
+
+/* ============================= NAV WIRES ============================= */
+document.getElementById('playBtn').addEventListener('click',()=>startPuzzle(todayStr(), false));
+document.getElementById('timeMachineBtn').addEventListener('click',openTimeMachine);
+document.getElementById('statsBtn').addEventListener('click',openStats);
+document.getElementById('scoringBtn').addEventListener('click',openScoring);
+
+/* ============================= BOOT ============================= */
+startPuzzle(todayStr(), false);
+</script>
+</body>
+</html>
